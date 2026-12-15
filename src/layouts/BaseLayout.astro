@@ -1,8 +1,10 @@
 ---
+// Layout delle pagine interne (conferma, privacy, 404). La homepage ha un layout suo: src/pages/index.astro.
 import '../styles/global.css';
 import { Image } from 'astro:assets';
+import Head from '../components/Head.astro';
 import logo from '../assets/logo-negativo.png';
-import { nextLive, site } from '../data/site';
+import { site } from '../data/site';
 
 interface Props {
   title?: string;
@@ -10,72 +12,35 @@ interface Props {
   noindex?: boolean;
 }
 
-const { title, description = site.description, noindex = false } = Astro.props;
-const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.payoff}`;
-// Con build.format 'file' il pathname finisce in .html: l'URL pubblico è senza estensione.
-const canonical = new URL(Astro.url.pathname.replace(/\.html$/, ''), site.url).href;
-const ogImage = new URL('/og.png', site.url).href;
+const { title, description, noindex = false } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="it">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{fullTitle}</title>
-    <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
-    {noindex && <meta name="robots" content="noindex" />}
-    <meta name="theme-color" content="#031F3B" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/favicon.png" type="image/png" sizes="256x256" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content={site.name} />
-    <meta property="og:locale" content="it_IT" />
-    <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={ogImage} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta name="twitter:card" content="summary_large_image" />
+    <Head title={title} description={description} noindex={noindex} />
   </head>
   <body class="min-h-screen">
-    <header class="container-dm flex items-center justify-between gap-3 py-5">
+    <header class="container-dm flex h-[74px] items-center justify-between gap-3 border-b border-white/15 sm:h-[100px]">
       <a href="/" class="min-w-0" aria-label="DataMates, home">
-        <Image src={logo} alt="DataMates" width={168} class="h-auto w-[136px] max-w-full sm:w-[168px]" loading="eager" />
+        <Image src={logo} alt="DataMates" width={344} class="h-auto w-[131px] max-w-full sm:w-[172px]" loading="eager" />
       </a>
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-6">
+        <nav class="hidden gap-8 text-[0.96rem] font-semibold md:flex" aria-label="Principale">
+          <a href="/#live" class="hover:text-green">Prossima live</a>
+          <a href="/#puntate" class="hover:text-green">Puntate</a>
+          <a href="/#community" class="hover:text-green">Chi siamo</a>
+        </nav>
         {
           site.discordUrl && (
             <a
               href={site.discordUrl}
-              class="btn-ghost px-4 py-2 text-sm"
-              target="_blank"
-              rel="noopener"
-              aria-label="Entra nel server Discord di DataMates"
-            >
-              Discord
-            </a>
-          )
-        }
-        {
-          nextLive.recordingUrl ? (
-            <a
-              href={nextLive.recordingUrl}
-              class:list={[
-                'btn-primary px-5 py-2 text-sm',
-                // Su mobile non c'è spazio per due pulsanti: resta Discord, la registrazione è subito sotto nell'hero.
-                site.discordUrl && 'hidden sm:inline-flex',
-              ]}
+              class="rounded-full border border-[#78909877] px-4 py-2.5 text-sm font-extrabold hover:border-green"
               target="_blank"
               rel="noopener"
             >
-              Guarda la registrazione
+              Entra su Discord
             </a>
-          ) : (
-            <a href="/#iscriviti" class="btn-primary px-5 py-2 text-sm">Iscriviti</a>
           )
         }
       </div>
@@ -85,13 +50,12 @@ const ogImage = new URL('/og.png', site.url).href;
       <slot />
     </main>
 
-    <footer class="mt-24 border-t border-line/60">
-      <div class="container-dm flex flex-col gap-4 py-10 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-        <p><span class="font-bold text-paper">DataMates</span> · {site.payoff}</p>
-        <nav class="flex gap-6" aria-label="Link legali">
-          <a href="/privacy-policy" class="hover:text-green">Privacy policy</a>
-        </nav>
-        <p>© {new Date().getFullYear()} DataMates</p>
+    <footer class="mt-24 border-t border-white/15">
+      <div class="container-dm flex flex-wrap items-center gap-x-7 gap-y-4 py-10 text-sm text-muted">
+        <a href="/"><Image src={logo} alt="DataMates" width={290} class="h-auto w-[120px] sm:w-[145px]" loading="lazy" /></a>
+        <span>{site.payoff}</span>
+        <a href="/privacy-policy" class="hover:text-green sm:ml-auto">Privacy policy</a>
+        <span>© {new Date().getFullYear()} DataMates</span>
       </div>
     </footer>
   </body>

@@ -3,12 +3,12 @@
 
 /* Palette e font dal brand kit (brand-kit/07_sorgenti/tokens.css). */
 @theme {
-  --color-navy: #031f3b;
-  --color-navy-soft: #0a2a4b;
+  --color-navy: #031927;
+  --color-navy-soft: #062333;
   --color-line: #355069;
   --color-green: #12ed97;
   --color-paper: #fefefe;
-  --color-muted: #b7c3cf;
+  --color-muted: #b8cbd3;
   --font-sans: 'Manrope Variable', Arial, sans-serif;
 }
 

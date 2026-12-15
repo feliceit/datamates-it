@@ -6,7 +6,7 @@ const calendarUrl =
   'https://calendar.google.com/calendar/render?' +
   new URLSearchParams({
     action: 'TEMPLATE',
-    text: `DataMates · ${nextLive.title}${nextLive.titleAccent}`,
+    text: `DataMates · ${nextLive.title}`,
     dates: nextLive.calendarDates,
     details: `${nextLive.subtitle}. ${nextLive.channels}. Il link della diretta arriva per email. ${site.url}`,
   }).toString();
