@@ -1,6 +1,3 @@
-import paolo from '../assets/speaker/paolo-bietolini.jpeg';
-import enrico from '../assets/speaker/enrico-chiolo.jpg';
-import marco from '../assets/speaker/marco-giordano.jpg';
 
 export const site = {
   name: 'DataMates',
@@ -27,63 +24,88 @@ const romeDay = new Intl.DateTimeFormat('it-IT', {
   month: 'long',
   year: 'numeric',
 }).format(liveStart);
-const romeTime = new Intl.DateTimeFormat('it-IT', {
+const romeTimeFormat = new Intl.DateTimeFormat('it-IT', {
   timeZone: 'Europe/Rome',
   hour: '2-digit',
   minute: '2-digit',
+});
+const romeTime = romeTimeFormat.format(liveStart);
+// Es. "Giovedì 17 dicembre" (senza anno), per l'hero.
+const romeShortDay = new Intl.DateTimeFormat('it-IT', {
+  timeZone: 'Europe/Rome',
+  weekday: 'long',
+  day: 'numeric',
+  month: 'long',
 }).format(liveStart);
 // Formato richiesto da Google Calendar: 20261111T120000Z (UTC, senza separatori).
 const calendarStamp = (d: Date) => d.toISOString().replace(/[-:]|\.\d{3}/g, '');
 
-// Prossima live. Aggiornare qui data, titolo e speaker per le puntate successive.
+// Prossima live. Aggiornare qui data, titolo, programma e speaker per le puntate successive.
 export const nextLive = {
+  number: 1,
   episode: 'Puntata 1',
-  title: 'Agentic workflow e automazioni AI nella ',
-  titleAccent: 'web analytics',
+  // Titolo dell'hero, una riga per voce; l'ultima parte (titleAccent) è in verde con la sottolineatura.
+  titleLines: ['Agentic workflow', '& Automazioni AI', 'nella'],
+  titleAccent: 'Web Analytics',
+  // Titolo in una riga, per calendario, dati strutturati e titolo della pagina.
+  title: 'Agentic workflow & Automazioni AI nella Web Analytics',
   subtitle: 'Cosa si può far fare davvero a un agente AI nella web analytics, oggi',
+  // Testo sotto il titolo: **testo** diventa grassetto.
+  lead: 'Cosa puoi delegare a un agente AI e cosa conviene ancora controllare di persona? Ne parliamo con **Marco Giordano**, founder di Seotistics.',
   date: liveDate,
   endDate: liveEnd.toISOString(),
   // Es. "Giovedì 17 dicembre 2026, ore 18:00" (ora italiana).
   dateLabel: `${romeDay.charAt(0).toUpperCase()}${romeDay.slice(1)}, ore ${romeTime}`,
+  // Es. "Giovedì 17 dicembre" e "18:00 – 19:00", per l'hero.
+  dayLabel: `${romeShortDay.charAt(0).toUpperCase()}${romeShortDay.slice(1)}`,
+  timeRange: `${romeTime} – ${romeTimeFormat.format(liveEnd)}`,
   // Link "Aggiungi a Google Calendar" della pagina di conferma (orari in UTC).
   calendarDates: `${calendarStamp(liveStart)}/${calendarStamp(liveEnd)}`,
   channels: 'In diretta su YouTube e LinkedIn',
   // Registrazione su YouTube. Finché è valorizzata il sito è in modalità "dopo la live":
-  // niente modulo di iscrizione, al suo posto i ringraziamenti e il link al video.
-  // Per annunciare la puntata successiva: aggiornare i dati qui sopra e lasciarla vuota ('').
-  // Puntata 0 (11/11/2026): https://www.youtube.com/watch?v=KXIWYCHsibQ
+  // niente modulo di iscrizione, al suo posto il link al video.
+  // Per annunciare la puntata successiva: spostare questa puntata in pastEpisodes,
+  // aggiornare i dati qui sopra e lasciare vuoto ('').
   recordingUrl: '',
-  pitch:
-    'Dopo la prima puntata sul tracking con l’AI facciamo un passo avanti: cosa si può delegare oggi a un agente nella web analytics, e cosa è meglio continuare a controllare con le nostre mani. Ospite della puntata Marco Giordano, founder di Seotistics.',
+  agendaIntro: 'Dalla prima istruzione al controllo dei risultati, seguiamo il lavoro di un agente AI nella web analytics.',
   agenda: [
-    'Come si costruisce un agentic workflow per l’analytics (e dove si rompe)',
-    'Le automazioni AI che usiamo già nel lavoro di tutti i giorni',
-    'Limiti, rischi e cose che non delegheremmo mai',
-    'Le vostre domande, in diretta dalla chat',
+    {
+      title: 'Costruire un workflow con un agente AI',
+      text: 'Come si passa da una domanda di analisi a una sequenza di azioni? Vediamo dove il flusso può interrompersi e come accorgersene.',
+    },
+    {
+      title: 'Le automazioni che usiamo ogni giorno',
+      text: 'Marco, Paolo ed Enrico raccontano quali attività hanno già affidato all’AI e quali passaggi richiedono ancora un controllo manuale.',
+    },
+    {
+      title: 'Quando serve il giudizio di un analista',
+      text: 'Un risultato plausibile può nascondere un errore nei dati di partenza. Parliamo dei controlli da fare prima di prendere una decisione.',
+    },
+    {
+      title: 'Le vostre domande in diretta',
+      text: 'Scrivi in chat su LinkedIn o YouTube. Nell’ultima parte della live rispondiamo alle domande e discutiamo i vostri casi.',
+    },
   ],
+  // Ritratti scontornati (PNG/WebP trasparenti) in public/img/speaker.
+  // Ordine = posizione nell'hero: sinistra, centro, destra. L'ospite va al centro.
   speakers: [
-    { name: 'Marco Giordano', role: 'Data & Web Analyst, founder di Seotistics · ospite', photo: marco },
-    { name: 'Paolo Bietolini', role: 'Tracking & Analytics', photo: paolo },
-    { name: 'Enrico Chiolo', role: 'Tracking & Automation', photo: enrico },
+    { name: 'Paolo Bietolini', role: 'Host', photo: '/img/speaker/paolo.webp', width: 690, height: 738 },
+    { name: 'Marco Giordano', role: 'Ospite', photo: '/img/speaker/marco.webp', width: 810, height: 1067 },
+    { name: 'Enrico Chiolo', role: 'Host', photo: '/img/speaker/enrico.webp', width: 690, height: 706 },
   ],
 };
 
-export const principles = [
+// Puntate già andate in onda, dalla più recente.
+export const pastEpisodes = [
   {
-    title: 'Senza scopo di lucro',
-    text: 'Nessun corso da vendere, nessun servizio da spingere a fine live. DataMates non è il canale marketing di un’agenzia.',
-  },
-  {
-    title: 'Dal pixel alla strategia',
-    text: 'Partiamo da problemi concreti, come il pixel che non funziona, e arriviamo alle scelte che contano per il business.',
-  },
-  {
-    title: 'Tracking, analytics e data engineering',
-    text: 'Colleghiamo mondi che in Italia restano separati, perché il dato non finisce quando parte un tag.',
-  },
-  {
-    title: 'Fatta da chi ci lavora',
-    text: 'A condurre sono professionisti che fanno questo mestiere ogni giorno, con ospiti scelti per l’argomento della puntata.',
+    number: 0,
+    date: '2026-11-11',
+    dateLabel: '11 novembre 2026',
+    title: 'Fare tracking con l’AI',
+    text: 'Paolo Bietolini ed Enrico Chiolo mettono alla prova l’AI su un container di Google Tag Manager. Cosa trova durante un audit? Dove sbaglia?',
+    url: 'https://www.youtube.com/watch?v=KXIWYCHsibQ',
+    thumb: '/img/puntate/puntata-0.webp',
+    thumbAlt: 'Paolo Bietolini ed Enrico Chiolo nella Puntata 0',
   },
 ];
 
