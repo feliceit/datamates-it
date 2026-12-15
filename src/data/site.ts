@@ -1,5 +1,6 @@
 import paolo from '../assets/speaker/paolo-bietolini.jpeg';
 import enrico from '../assets/speaker/enrico-chiolo.jpg';
+import marco from '../assets/speaker/marco-giordano.jpg';
 
 export const site = {
   name: 'DataMates',
@@ -14,7 +15,7 @@ export const site = {
 
 // Data e durata della prossima live: etichetta, fine evento e link al calendario
 // si ricavano da qui, così non ci sono copie da tenere allineate a mano.
-const liveDate = '2026-11-11T13:00:00+01:00';
+const liveDate = '2026-12-17T18:00:00+01:00';
 const liveDurationMinutes = 60;
 
 const liveStart = new Date(liveDate);
@@ -36,29 +37,32 @@ const calendarStamp = (d: Date) => d.toISOString().replace(/[-:]|\.\d{3}/g, '');
 
 // Prossima live. Aggiornare qui data, titolo e speaker per le puntate successive.
 export const nextLive = {
-  episode: 'Puntata 0',
-  title: 'Fare tracking con l’',
-  titleAccent: 'AI',
-  subtitle: 'MCP di GTM, audit e nuovi workflow con l’intelligenza artificiale',
+  episode: 'Puntata 1',
+  title: 'Agentic workflow e automazioni AI nella ',
+  titleAccent: 'web analytics',
+  subtitle: 'Cosa si può far fare davvero a un agente AI nella web analytics, oggi',
   date: liveDate,
   endDate: liveEnd.toISOString(),
-  // Es. "Mercoledì 11 novembre 2026, ore 13:00" (ora italiana).
+  // Es. "Giovedì 17 dicembre 2026, ore 18:00" (ora italiana).
   dateLabel: `${romeDay.charAt(0).toUpperCase()}${romeDay.slice(1)}, ore ${romeTime}`,
   // Link "Aggiungi a Google Calendar" della pagina di conferma (orari in UTC).
   calendarDates: `${calendarStamp(liveStart)}/${calendarStamp(liveEnd)}`,
-  channels: 'In diretta su YouTube e LinkedIn, in pausa pranzo',
+  channels: 'In diretta su YouTube e LinkedIn',
   // Registrazione su YouTube. Finché è valorizzata il sito è in modalità "dopo la live":
   // niente modulo di iscrizione, al suo posto i ringraziamenti e il link al video.
   // Per annunciare la puntata successiva: aggiornare i dati qui sopra e lasciarla vuota ('').
-  recordingUrl: 'https://www.youtube.com/watch?v=KXIWYCHsibQ',
+  // Puntata 0 (11/11/2026): https://www.youtube.com/watch?v=KXIWYCHsibQ
+  recordingUrl: '',
   pitch:
-    'Mettiamo alla prova l’AI su un container Google Tag Manager: vediamo cosa trova, dove sbaglia e cosa resta a chi la misurazione la fa per mestiere. Porta le tue domande e le tue obiezioni.',
+    'Dopo la prima puntata sul tracking con l’AI facciamo un passo avanti: cosa si può delegare oggi a un agente nella web analytics, e cosa è meglio continuare a controllare con le nostre mani. Ospite della puntata Marco Giordano, founder di Seotistics.',
   agenda: [
-    'Cos’è l’MCP (Model Context Protocol) e come si collega a un assistente AI',
-    'Demo live: audit di un container Google Tag Manager con Claude',
-    'Le vostre domande e obiezioni, in diretta dai commenti',
+    'Come si costruisce un agentic workflow per l’analytics (e dove si rompe)',
+    'Le automazioni AI che usiamo già nel lavoro di tutti i giorni',
+    'Limiti, rischi e cose che non delegheremmo mai',
+    'Le vostre domande, in diretta dalla chat',
   ],
   speakers: [
+    { name: 'Marco Giordano', role: 'Data & Web Analyst, founder di Seotistics · ospite', photo: marco },
     { name: 'Paolo Bietolini', role: 'Tracking & Analytics', photo: paolo },
     { name: 'Enrico Chiolo', role: 'Tracking & Automation', photo: enrico },
   ],

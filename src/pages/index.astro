@@ -90,7 +90,7 @@ const airedLabel = nextLive.dateLabel.charAt(0).toLowerCase() + nextLive.dateLab
             }
           </ul>
 
-          <div class="mt-10 grid grid-cols-2 gap-4 sm:max-w-md">
+          <div class={`mt-10 grid gap-4 ${nextLive.speakers.length > 2 ? 'grid-cols-3 sm:max-w-xl' : 'grid-cols-2 sm:max-w-md'}`}>
             {
               nextLive.speakers.map((s) => (
                 <figure>
